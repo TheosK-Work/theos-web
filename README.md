@@ -65,8 +65,9 @@ Every joined pod opens a focused, 7-tab collaborative engineering workspace:
 ## Local Development Setup
 
 ```powershell
-# 1. Navigate to the project folder
-cd "I:\OneDrive\Desktop\Project\Notion Project\TheOS Project Web\theos-web"
+# 1. Clone the repository and enter the folder
+git clone https://github.com/<your-username>/theos-web.git
+cd theos-web
 
 # 2. Install dependencies
 npm install
@@ -88,3 +89,4 @@ Open **`http://localhost:3000`** in your browser.
 - Live **GitHub Webhooks** for automated commit and CI/CD status sync
 - Interactive **System Architecture Whiteboard** with audio pins
 - **AI Catch-Up Summaries** for 24-hour pod activity digests
+
