@@ -110,7 +110,7 @@ export function PodRoom({ pod, user, onUpdatePod, onBack }: {
           <p className="text-xs font-medium text-slate-500">{pod.domains} • Lead: {pod.leadName}</p>
           <h1 className="font-display text-3xl sm:text-4xl uppercase tracking-tight text-[#0A0A0A] mt-0.5">{pod.title}</h1>
         </div>
-        <div className="inline-flex items-center bg-white/65 backdrop-blur-md p-1 rounded-full border border-white max-w-full overflow-x-auto">
+        <div className="inline-flex items-center bg-white/65 backdrop-blur-md p-1 rounded-full border border-white max-w-full overflow-x-auto no-scrollbar">
           {tabs.map((t) => (
             <button key={t.id} onClick={() => setTab(t.id)} className={`px-3.5 py-1.5 rounded-full text-xs font-semibold whitespace-nowrap transition cursor-pointer ${tab === t.id ? "bg-[#0A0A0A] text-white" : "text-slate-600 hover:text-[#0A0A0A]"}`}>{t.label}</button>
           ))}

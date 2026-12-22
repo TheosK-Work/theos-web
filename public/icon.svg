@@ -1,0 +1,5 @@
+﻿<svg xmlns="http://w3.org" viewBox="0 0 512 512">
+  <rect width="512" height="512" rx="112" fill="#0A0A0A"/>
+  <rect x="28" y="28" width="456" height="456" rx="92" fill="none" stroke="#2563EB" stroke-width="8" stroke-opacity="0.5"/>
+  <text x="50%" y="55%" dominant-baseline="middle" text-anchor="middle" font-family="system-ui, sans-serif" font-weight="800" font-size="185" fill="#FFFFFF">The<tspan fill="#2563EB">OS</tspan></text>
+</svg>
