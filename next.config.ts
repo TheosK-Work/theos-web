@@ -1,11 +1,9 @@
 ﻿import type { NextConfig } from "next";
 
-const isGithubActions = process.env.GITHUB_ACTIONS === "true";
+const isProd = process.env.NODE_ENV === "production";
 
 const nextConfig: NextConfig = {
-  output: "export",
-  basePath: isGithubActions ? "/theos-web" : "",
-  trailingSlash: true,
+  ...(isProd ? { output: "export", basePath: "/theos-web", trailingSlash: true } : {}),
   images: { unoptimized: true },
 };
 

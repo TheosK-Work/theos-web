@@ -14,8 +14,8 @@ export const metadata: Metadata = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${oswald.variable} ${jakarta.variable}`}>
-      <body className="font-sans bg-[#F1F5FB] text-[#0A0A0A] antialiased selection:bg-[#2563EB] selection:text-white overflow-x-hidden">
+    <html lang="en" suppressHydrationWarning className={`${oswald.variable} ${jakarta.variable}`}>
+      <body suppressHydrationWarning className="font-sans bg-[#F1F5FB] text-[#0A0A0A] antialiased selection:bg-[#2563EB] selection:text-white overflow-x-hidden">
         <div className="fixed inset-0 -z-10 pointer-events-none">
           <div className="ambient-grid absolute inset-0" />
           <div className="absolute -top-32 left-[10%] h-[28rem] w-[28rem] rounded-full bg-[#2563EB]/18 blur-[120px]" />
