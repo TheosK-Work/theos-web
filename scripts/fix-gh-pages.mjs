@@ -5,12 +5,16 @@ const outDir = path.resolve("out");
 const indexPath = path.join(outDir, "index.html");
 let html = fs.readFileSync(indexPath, "utf8");
 
-html = html.replace(/<link[^>]+rel="stylesheet"[^>]+href="([^"]+\.css)"[^>]*>/g, (tag, href) => {
-  const rel = href.replace(/^\/theos-web\//, "").replace(/^\//, "");
+let inlined = 0;
+html = html.replace(/<link\b[^>]*>/gi, (tag) => {
+  if (!/rel=["']stylesheet["']/i.test(tag)) return tag;
+  const match = tag.match(/href=["']([^"']+\.css)["']/i);
+  if (!match) return tag;
+  const rel = match[1].replace(/^\/theos-web\//, "").replace(/^\//, "");
   const cssFile = path.join(outDir, rel);
   if (fs.existsSync(cssFile)) {
-    const css = fs.readFileSync(cssFile, "utf8");
-    return `<style>${css}</style>`;
+    inlined++;
+    return `<style>${fs.readFileSync(cssFile, "utf8")}</style>`;
   }
   return tag;
 });
@@ -34,4 +38,4 @@ function walk(dir) {
   }
 }
 walk(outDir);
-console.log("GitHub Pages bundle optimized.");
+console.log(`Inlined ${inlined} stylesheet(s) and rewrote _next -> assets.`);
