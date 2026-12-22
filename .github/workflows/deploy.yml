@@ -20,11 +20,10 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm run build
-      - run: touch out/.nojekyll
+      - run: mv out/_next out/next && find out -type f \( -name "*.html" -o -name "*.js" -o -name "*.css" \) -exec sed -i 's|/_next/|/next/|g' {} +
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
-          include-hidden-files: true
   deploy:
     needs: build
     runs-on: ubuntu-latest
