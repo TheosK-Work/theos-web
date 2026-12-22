@@ -5,6 +5,11 @@ const nextConfig: NextConfig = {
   basePath: "/theos-web",
   trailingSlash: true,
   images: { unoptimized: true },
+  turbopack: {
+    rules: {
+      ".css": { loaders: ["@tailwindcss/turbopack"], as: ".css" },
+    },
+  },
 };
 
 export default nextConfig;
