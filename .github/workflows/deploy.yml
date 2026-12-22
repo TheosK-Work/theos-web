@@ -20,7 +20,7 @@ jobs:
           node-version: 22
       - run: npm install
       - run: npm run build
-      - run: mv out/_next out/next && find out -type f \( -name "*.html" -o -name "*.js" -o -name "*.css" \) -exec sed -i 's|/_next/|/next/|g' {} +
+      - run: node scripts/fix-gh-pages.mjs
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
