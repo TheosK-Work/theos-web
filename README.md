@@ -90,3 +90,4 @@ Open **`http://localhost:3000`** in your browser.
 - Interactive **System Architecture Whiteboard** with audio pins
 - **AI Catch-Up Summaries** for 24-hour pod activity digests
 
+
