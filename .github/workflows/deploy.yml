@@ -21,9 +21,11 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run build
+      - run: touch out/.nojekyll
       - uses: actions/upload-pages-artifact@v3
         with:
           path: out
+          include-hidden-files: true
   deploy:
     needs: build
     runs-on: ubuntu-latest
